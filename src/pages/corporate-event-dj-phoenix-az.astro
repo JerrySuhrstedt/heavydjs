@@ -1,0 +1,194 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import Faq from "../components/Faq.astro";
+import EventForm from "../components/EventForm.astro";
+import Sparkle from "../components/Sparkle.astro";
+import { BUSINESS } from "../data/business";
+
+const title = "Corporate Event DJ in Phoenix, AZ | Holiday Parties & Awards Nights | Heavy DJs";
+const description =
+  "Corporate event DJ and emcee for Phoenix area holiday parties, awards nights, and company celebrations. Professional sound, run-of-show coordination, and clean music only.";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Corporate Event DJ Services",
+  name: title,
+  description,
+  url: pageUrl,
+  areaServed: BUSINESS.areaServed.map((city) => ({
+    "@type": "City",
+    name: city,
+    containedInPlace: { "@type": "AdministrativeArea", name: "Arizona" },
+  })),
+  provider: {
+    "@type": "EntertainmentBusiness",
+    name: BUSINESS.name,
+    telephone: BUSINESS.telephone,
+    email: BUSINESS.email,
+    address: { "@type": "PostalAddress", ...BUSINESS.address },
+  },
+};
+---
+
+<BaseLayout title={title} description={description} showFooterCta={false}>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+
+  <section class="page-hero">
+    <div class="container reveal">
+      <Sparkle class="hero-deco" />
+      <p class="eyebrow">Corporate Events</p>
+      <h1>Corporate Event DJ in Phoenix, AZ</h1>
+      <p class="hero-sub">
+        Holiday parties, awards nights, product launches, and company milestones across the Phoenix
+        Valley. Twenty five years of reading rooms that are not a wedding reception, and knowing
+        exactly how that changes the job.
+      </p>
+      <a href="#quote" class="btn btn-primary">Check My Date</a>
+    </div>
+  </section>
+
+  <section class="prose-section">
+    <div class="container narrow reveal">
+      <h2>A company party is not a wedding with different decor</h2>
+      <p>
+        At a wedding, everyone in the room already knows why they are there and most of them are
+        ready to dance by nine. A corporate event is a harder room. People came from work, half of
+        them are talking to someone they report to, and nobody wants to be the first one out there.
+        Getting that floor moving takes patience and timing rather than volume.
+      </p>
+      <p>
+        It also means the music has to stay clean. Every track, all night, with no radio edit that
+        slipped through. That sounds obvious until you have heard it go wrong at a company holiday
+        party, which is the sort of thing people remember for years.
+      </p>
+
+      <h2>Working inside someone else's run of show</h2>
+      <p>
+        Most corporate events have a program, and the program belongs to your event planner or your
+        leadership team, not to the DJ. The job is to fit cleanly into it. That means walk on music
+        for an executive, a clean cut when someone steps to the microphone, background levels during
+        dinner that let a table actually hold a conversation, and knowing when the awards segment has
+        run long and the dance set needs to tighten up.
+      </p>
+      <p>
+        If you need an emcee to carry the announcements, raffle, and award presentations, that comes
+        with the booking rather than as a separate line item. Emceeing has been the core of the work
+        here since the radio days, and it is usually the difference between a program that flows and
+        one that stalls between segments.
+      </p>
+
+      <h2>The practical details venues care about</h2>
+      <p>
+        Hotel ballrooms and resort properties around Scottsdale and downtown Phoenix usually want a
+        certificate of insurance, a load in time, and a contact who will answer the phone the week
+        of. Setup and tear down are included in the quote, and load in gets scheduled around whatever
+        the venue allows rather than assuming the room is free all afternoon.
+      </p>
+      <p>
+        One scheduling note worth knowing: corporate holiday season books earlier than people expect.
+        The first two weekends of December go first, and they are usually gone by early fall. If your
+        party lands in that window, lock the date well ahead of when it feels necessary.
+      </p>
+
+      <h2>What this costs</h2>
+      <p>
+        Pricing works the same as every other event here, based on hours rather than on the word
+        corporate. Package pricing is listed on the
+        <a href="/dj-services/">DJ services page</a>, and a quote for your specific date and venue
+        takes about a day. If you would rather just talk it through, call {BUSINESS.telephone.replace("+1-", "")}.
+      </p>
+    </div>
+  </section>
+
+  <FeatureGrid />
+  <Faq />
+
+  <section class="quote-section" id="quote">
+    <div class="container narrow">
+      <EventForm title="Request a corporate event quote" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    background: var(--panel);
+    padding: clamp(3.5rem, 9vw, 6.5rem) 0;
+    overflow: hidden;
+  }
+
+  .page-hero .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-hero :global(.hero-deco) {
+    position: absolute;
+    top: 8%;
+    right: 6%;
+    width: clamp(60px, 9vw, 120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (max-width: 640px) {
+    .page-hero :global(.hero-deco) {
+      display: none;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--pink);
+    margin: 0 0 0.75rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0 0 1.25rem;
+    max-width: 18ch;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    max-width: 58ch;
+    margin: 0 0 2rem;
+    color: var(--ink-soft);
+  }
+
+  .prose-section {
+    padding: clamp(3rem, 7vw, 5rem) 0;
+  }
+
+  .narrow {
+    max-width: 720px;
+  }
+
+  .prose-section h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin: 2.5rem 0 0.85rem;
+  }
+
+  .prose-section h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose-section p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0 0 1.1rem;
+  }
+
+  .quote-section {
+    padding: 0 0 clamp(3rem, 7vw, 5rem);
+  }
+</style>

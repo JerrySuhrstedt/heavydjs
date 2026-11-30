@@ -1,0 +1,191 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import Faq from "../components/Faq.astro";
+import EventForm from "../components/EventForm.astro";
+import Sparkle from "../components/Sparkle.astro";
+import { BUSINESS } from "../data/business";
+
+const title = "House Party & Backyard DJ in Phoenix, AZ | Heavy DJs";
+const description =
+  "Backyard and house party DJ for the Phoenix Valley. A setup sized for a patio, power that won't trip your breakers, and an end time planned around your city's quiet hours.";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "House Party DJ Services",
+  name: title,
+  description,
+  url: pageUrl,
+  areaServed: BUSINESS.areaServed.map((city) => ({
+    "@type": "City",
+    name: city,
+    containedInPlace: { "@type": "AdministrativeArea", name: "Arizona" },
+  })),
+  provider: {
+    "@type": "EntertainmentBusiness",
+    name: BUSINESS.name,
+    telephone: BUSINESS.telephone,
+    email: BUSINESS.email,
+    address: { "@type": "PostalAddress", ...BUSINESS.address },
+  },
+};
+---
+
+<BaseLayout title={title} description={description} showFooterCta={false}>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+
+  <section class="page-hero">
+    <div class="container reveal">
+      <Sparkle class="hero-deco" />
+      <p class="eyebrow">House &amp; Backyard Parties</p>
+      <h1>House Party DJ in Phoenix, AZ</h1>
+      <p class="hero-sub">
+        Birthdays, anniversaries, graduations, and the kind of backyard party people talk about until
+        next year. A real DJ and sound system, scaled to a patio instead of a ballroom.
+      </p>
+      <a href="#quote" class="btn btn-primary">Check My Date</a>
+    </div>
+  </section>
+
+  <section class="prose-section">
+    <div class="container narrow reveal">
+      <h2>Your house is not a venue, and that changes the gear</h2>
+      <p>
+        A ballroom rig in a backyard is too much sound, too much footprint, and too much power draw.
+        Most Valley homes are running standard household circuits, and a full event setup plus the
+        caterer's warmers plus the string lights is how a breaker goes in the middle of the night.
+        The setup gets sized to the space and the power that is actually there, which is a
+        conversation worth having before the day rather than during it.
+      </p>
+      <p>
+        Footprint matters too. A patio corner, a stretch of driveway, or a slab beside the pool each
+        work fine, they just need different layouts. A quick look at photos of your space ahead of
+        time usually settles it.
+      </p>
+
+      <h2>Neighbors, noise, and when the music stops</h2>
+      <p>
+        Every city in the Valley has quiet hours, and they are not all the same. Chandler, Gilbert,
+        Mesa, Tempe, Scottsdale and Phoenix each set their own, and they often differ between weeknights
+        and weekends. Worth checking your city's ordinance before you set an end time, because the
+        party ending on your terms is a much better night than the party ending because someone called
+        it in.
+      </p>
+      <p>
+        Practically, that means planning the last song rather than discovering it. Outdoor sound also
+        aims: speakers pointed back toward the house instead of over the fence keeps the volume on
+        your guests and off your neighbors, and it is usually enough to make the difference.
+      </p>
+
+      <h2>Arizona has a backyard season, and this is it</h2>
+      <p>
+        October through April is when outdoor parties here are actually pleasant, which is also when
+        these dates book up. Spring in particular competes with graduation season. If you are
+        planning a backyard party for a specific weekend in that window, earlier is genuinely better.
+      </p>
+      <p>
+        Summer events still work, they just move inside or run late, and the gear needs shade and
+        distance from the pool. None of that is a problem, it simply needs to be planned.
+      </p>
+
+      <h2>What this costs</h2>
+      <p>
+        House parties are priced by hours, same as everything else. Package pricing is on the
+        <a href="/dj-services/">DJ services page</a>, and most backyard parties land at the shorter
+        end of it. Setup and tear down are included. If it is easier to just talk it through, call
+        {BUSINESS.telephone.replace("+1-", "")}.
+      </p>
+    </div>
+  </section>
+
+  <FeatureGrid />
+  <Faq />
+
+  <section class="quote-section" id="quote">
+    <div class="container narrow">
+      <EventForm title="Request a house party quote" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    background: var(--panel);
+    padding: clamp(3.5rem, 9vw, 6.5rem) 0;
+    overflow: hidden;
+  }
+
+  .page-hero .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-hero :global(.hero-deco) {
+    position: absolute;
+    top: 8%;
+    right: 6%;
+    width: clamp(60px, 9vw, 120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (max-width: 640px) {
+    .page-hero :global(.hero-deco) {
+      display: none;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--pink);
+    margin: 0 0 0.75rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0 0 1.25rem;
+    max-width: 18ch;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    max-width: 58ch;
+    margin: 0 0 2rem;
+    color: var(--ink-soft);
+  }
+
+  .prose-section {
+    padding: clamp(3rem, 7vw, 5rem) 0;
+  }
+
+  .narrow {
+    max-width: 720px;
+  }
+
+  .prose-section h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin: 2.5rem 0 0.85rem;
+  }
+
+  .prose-section h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose-section p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0 0 1.1rem;
+  }
+
+  .quote-section {
+    padding: 0 0 clamp(3rem, 7vw, 5rem);
+  }
+</style>
